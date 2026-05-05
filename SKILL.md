@@ -98,6 +98,7 @@ When the user asks for implementation guidance, add:
    - Use concise text; avoid tiny fonts.
    - Default assumptions when unspecified: `model-structure`, 8 steps, Chinese, “clean paper figure” style.
    - Use `references/image_prompt_template.md` as the base prompt and fill it with paper-specific details.
+   - Save the final image as `./outputs/<paper-slug>_infographic.png` (create `outputs/` if needed). If the user provided a target path, also copy it there.
 
 ## Output rules
 
