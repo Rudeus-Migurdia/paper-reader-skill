@@ -32,3 +32,9 @@ Default output includes:
 ![OpenScene diagram-first infographic](./assets/openscene_infographic.png)
 
 ![OpenScene original method overview figure](./assets/openscene_method_overview_with_caption.png)
+
+## Example (EMBODIEDSAM, ICLR 2025)
+
+![EMBODIEDSAM diagram-first infographic](./assets/embodiedsam_iclr2025_infographic.png)
+
+![EMBODIEDSAM original method overview figure](./assets/embodiedsam_original_flowchart.png)
