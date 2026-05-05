@@ -31,3 +31,4 @@ Default output includes:
 
 ![OpenScene diagram-first infographic](./assets/openscene_infographic.png)
 
+![OpenScene original method overview figure](./assets/openscene_method_overview_with_caption.png)
