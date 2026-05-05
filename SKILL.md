@@ -105,7 +105,10 @@ When the user asks for implementation guidance, add:
 - Separate **What the authors claim** vs **What the evidence supports**.
 - Prefer quoting exact table/figure numbers when available.
 - When uncertain (missing details), label it explicitly and propose how to verify.
- - Default output includes exactly **one** infographic image plus a short text legend (callout list).
+ - Default output includes:
+   - Exactly **one** infographic image (PNG)
+   - A short text legend (callout list)
+   - A short paper summary using `references/short_summary_template.md` (主要内容 / 创新点 / 不足)
 
 ## Scripts
 
