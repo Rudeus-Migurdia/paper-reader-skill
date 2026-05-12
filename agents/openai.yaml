@@ -1,4 +1,4 @@
 interface:
   display_name: "Paper Reader"
-  short_description: "Diagram-first paper infographic generator"
-  default_prompt: "Use $paper-reader on this paper and output a single architecture infographic with step-by-step callouts."
+  short_description: "Diagram-first paper Markdown reports"
+  default_prompt: "Use $paper-reader on this paper and create a title-named Markdown report with an infographic, main idea, innovations, and limitations."

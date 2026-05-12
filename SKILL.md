@@ -113,6 +113,42 @@ These rules are mandatory for every generated or re-drawn infographic:
 - **Final inspection**: after creating the PNG, inspect the actual image before responding. Regenerate or redraw if any text overflows, arrows cross text, labels overlap, fonts are too small, contrast is weak, or the layout feels crowded.
 - **Fallback rule**: if `$imagegen` repeatedly violates layout constraints, create a deterministic SVG/HTML/PIL diagram instead, using explicit text wrapping and arrow waypoints, then inspect the rendered output.
 
+### 7) Fixed Markdown deliverable
+
+Always write the final paper explanation as a Markdown file in `./outputs/`. The file name must be the paper title: `./outputs/<paper-title>.md`. Use the canonical title from the paper, preserving capitalization; replace only filesystem-invalid characters (`/`, `\`, `:`, `*`, `?`, `"`, `<`, `>`, `|`, newlines) with spaces and collapse repeated whitespace.
+
+The Markdown file must contain exactly these top-level sections, in this order:
+
+```markdown
+# <Paper Title>
+
+## 论文主旨
+
+## 图片
+
+## 创新点
+
+## 不足
+```
+
+Section requirements:
+
+- **论文主旨**: 2-4 concise paragraphs explaining the problem, setting, core method, and what the evidence supports. Keep author claims separate from measured evidence when the distinction matters.
+- **图片**: include exactly one infographic image with Markdown image syntax, followed by a 1-3 sentence caption. Use the generated PNG path; prefer a relative path from the Markdown file when both files are in `outputs/`.
+- **创新点**: 2-5 bullets. Each bullet starts with a bold phrase, then a short explanation grounded in the paper.
+- **不足**: 2-5 bullets. Include limitations, assumptions, missing details, dataset scope, reproducibility risks, and inherited model failures when relevant.
+
+Text-formatting polish rules:
+
+- Use clean Chinese Markdown by default unless the user asks for another language.
+- Keep headings short and stable; do not add extra top-level sections before, between, or after the required four sections.
+- Prefer short paragraphs and evidence-rich bullets over dense blocks of text.
+- Bold only key terms, method names, metrics, and important caveats; avoid over-bolded sentences.
+- Mention exact table/figure numbers and headline metrics inline when available.
+- Avoid nested bullets unless implementation detail is explicitly requested.
+- Do not paste long equations or full abstracts; explain their role in prose.
+- Final chat response should link to the Markdown file and the image, with a brief note on validation, rather than duplicating the whole report.
+
 ## Output rules
 
 - Separate **What the authors claim** vs **What the evidence supports**.
@@ -120,8 +156,8 @@ These rules are mandatory for every generated or re-drawn infographic:
 - When uncertain (missing details), label it explicitly and propose how to verify.
 - Default output includes:
    - Exactly **one** infographic image (PNG)
-   - A short text legend (callout list)
-   - A short paper summary using `references/short_summary_template.md` (主要内容 / 创新点 / 不足)
+   - Exactly **one** Markdown report named after the paper title
+   - The required Markdown sections: `论文主旨`, `图片`, `创新点`, `不足`
 
 ## Scripts
 
