@@ -134,7 +134,7 @@ The Markdown file must contain exactly these top-level sections, in this order:
 Section requirements:
 
 - **论文主旨**: 2-4 concise paragraphs explaining the problem, setting, core method, and what the evidence supports. Keep author claims separate from measured evidence when the distinction matters.
-- **图片**: include exactly one infographic image with Markdown image syntax, followed by a 1-3 sentence caption. Use the generated PNG path; prefer a relative path from the Markdown file when both files are in `outputs/`.
+- **图片**: directly embed exactly one infographic image with Markdown image syntax, followed by a 1-3 sentence caption. Use the generated PNG's absolute local path in the image tag so Codex can render it inline, e.g. `![caption](/abs/path/outputs/<paper-slug>_infographic.png)`.
 - **创新点**: 2-5 bullets. Each bullet starts with a bold phrase, then a short explanation grounded in the paper.
 - **不足**: 2-5 bullets. Include limitations, assumptions, missing details, dataset scope, reproducibility risks, and inherited model failures when relevant.
 
@@ -147,7 +147,7 @@ Text-formatting polish rules:
 - Mention exact table/figure numbers and headline metrics inline when available.
 - Avoid nested bullets unless implementation detail is explicitly requested.
 - Do not paste long equations or full abstracts; explain their role in prose.
-- Final chat response should link to the Markdown file and the image, with a brief note on validation, rather than duplicating the whole report.
+- Final chat response should show the infographic inline and also link both the Markdown report and the standalone PNG, with a brief note on validation rather than duplicating the whole report.
 
 ## Output rules
 
@@ -157,6 +157,7 @@ Text-formatting polish rules:
 - Default output includes:
    - Exactly **one** infographic image (PNG)
    - Exactly **one** Markdown report named after the paper title
+   - The same PNG embedded directly in the Markdown report using an absolute local image path
    - The required Markdown sections: `论文主旨`, `图片`, `创新点`, `不足`
 
 ## Scripts

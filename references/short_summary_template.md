@@ -6,7 +6,7 @@
 
 ## 图片
 
-![<论文标题> 信息图](<infographic-path>)
+![<论文标题> 信息图](<absolute-infographic-path>)
 
 图注：用 1-3 句话说明图中流程、关键模块和读图顺序。
 
