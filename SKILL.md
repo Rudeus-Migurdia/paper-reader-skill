@@ -100,12 +100,25 @@ When the user asks for implementation guidance, add:
    - Use `references/image_prompt_template.md` as the base prompt and fill it with paper-specific details.
    - Save the final image as `./outputs/<paper-slug>_infographic.png` (create `outputs/` if needed). If the user provided a target path, also copy it there.
 
+### 6) Infographic layout and visual QA rules
+
+These rules are mandatory for every generated or re-drawn infographic:
+
+- **No connector-over-text mistakes**: arrows, leader lines, brackets, and callout pointers must never cross, touch, or sit behind readable text. Route connectors through gutters and whitespace. Prefer short orthogonal elbow connectors with 1–3 waypoints over long diagonal arrows.
+- **Text containment**: all text must stay inside its box with visible padding. If text does not fit, shorten it, wrap it to fewer lines, enlarge the box, or move detail into the legend. Do not use tiny text to force content into a box.
+- **Stable layout**: use a clear grid with fixed regions: central architecture/pipeline, side callouts, and optional bottom legend. Keep at least one arrow-free whitespace lane between text boxes where connectors can travel.
+- **Readable typography**: use 2–3 font sizes only; labels should remain legible at 1920px width. Avoid dense paragraphs inside boxes; prefer noun phrases and one short action sentence.
+- **Arrow anchoring**: arrows should start and end on block/card edges, not in the middle of text. Arrowheads should land in empty padding or on the target shape boundary.
+- **Visual polish**: use a white or very light background, restrained palette, consistent line weights, aligned box edges, generous spacing, and high contrast. Avoid decorative clutter, gradients, shadows, or textures unless they clarify the diagram.
+- **Final inspection**: after creating the PNG, inspect the actual image before responding. Regenerate or redraw if any text overflows, arrows cross text, labels overlap, fonts are too small, contrast is weak, or the layout feels crowded.
+- **Fallback rule**: if `$imagegen` repeatedly violates layout constraints, create a deterministic SVG/HTML/PIL diagram instead, using explicit text wrapping and arrow waypoints, then inspect the rendered output.
+
 ## Output rules
 
 - Separate **What the authors claim** vs **What the evidence supports**.
 - Prefer quoting exact table/figure numbers when available.
 - When uncertain (missing details), label it explicitly and propose how to verify.
- - Default output includes:
+- Default output includes:
    - Exactly **one** infographic image (PNG)
    - A short text legend (callout list)
    - A short paper summary using `references/short_summary_template.md` (主要内容 / 创新点 / 不足)
