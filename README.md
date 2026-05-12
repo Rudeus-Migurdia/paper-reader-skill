@@ -1,31 +1,46 @@
 # paper-reader (Codex skill)
 
-Generate a **diagram-first** reading artifact for deep learning papers: a single architecture infographic (center diagram + step-by-step callouts around it), plus optional notes/review text.
+`paper-reader` 是一个面向论文阅读的 Codex skill，适合快速理解深度学习、计算机视觉、多模态等研究论文。它默认采用 **diagram-first** 的阅读方式：先提炼论文结构或方法流程，生成一张重绘的信息图，再输出一份按论文标题命名的 Markdown 阅读报告。
 
-## Install
+## 安装
 
-Copy the `paper-reader/` folder into your Codex skills directory:
+把整个 `paper-reader/` 文件夹复制到 Codex skills 目录：
 
 - `~/.codex/skills/paper-reader` (default)
 
-## Use
+## 使用方式
 
-In Codex, invoke:
+在 Codex 中可以这样调用：
 
-- “Use `$paper-reader` on this paper PDF and output one architecture infographic with step-by-step callouts.”
+- `Use $paper-reader on this paper PDF and create a title-named Markdown report with an infographic, main idea, innovations, and limitations.`
 
-Supported inputs:
+支持的输入包括：
 
-- PDF (recommended)
+- PDF（推荐）
 - arXiv ID/URL
-- DOI (for BibTeX)
+- DOI（可用于生成 BibTeX）
+- 摘要、方法、实验等论文片段
 
-## Output
+## 默认输出
 
-Default output includes:
+默认会在 `./outputs/` 中生成：
 
-- 1 PNG infographic (re-drawn architecture diagram + callouts)
-- A short text legend (callout list)
+- 1 张 PNG 信息图：重绘论文方法结构，并用 callout 标注关键步骤。
+- 1 份 Markdown 报告：文件名使用论文标题，例如 `./outputs/<论文标题>.md`。
+
+Markdown 报告固定包含以下章节，顺序不变：
+
+1. `论文主旨`
+2. `图片`
+3. `创新点`
+4. `不足`
+
+## 图文规范
+
+- 信息图必须避免箭头穿过文字、文字溢出文本框、标签重叠、小字堆砌等问题。
+- 箭头应走空白通道，优先使用短折线连接，并落在模块边缘或留白处。
+- Markdown 使用清晰的中文段落和证据型 bullet，关键术语、方法名和核心指标可以适度加粗。
+- 如果图像生成无法满足版式要求，应回退到 SVG、HTML 或 PIL 等确定性绘图方式，并检查最终图片。
 
 ## Example (OpenScene, 2023)
 
